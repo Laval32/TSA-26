@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignLink - ASL Recognition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Bar -->
+    <header class="header-bar">
+        <div class="header-content">
+            <h1 class="logo">SignLink</h1>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="detection.html" class="nav-link">Detection</a>
+                <a href="training.html" class="nav-link">Train Custom Signs</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="hero-section">
+            <h2 class="hero-title">SignLink</h2>
+            <p class="hero-subtitle">Real-time ASL detection powered by TensorFlow and MediaPipe</p>
+        </div>
+
+        <div class="cta-section">
+            <a href="detection.html" class="btn btn-primary">Start Detection</a>
+            <button class="btn btn-secondary" id="macDownload">Download for Mac</button>
+        </div>
+
+        <div class="features">
+            <div class="feature-box">
+                <div class="feature-number">01</div>
+                <h3 class="feature-title">Real-time Detection</h3>
+                <p>Advanced hand tracking using MediaPipe and TensorFlow for accurate ASL gesture recognition with visual finger joint tracking</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-number">02</div>
+                <h3 class="feature-title">Complete ASL Support</h3>
+                <p>Recognizes all 26 ASL letters plus common gestures including greetings, responses, and emotional expressions</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-number">03</div>
+                <h3 class="feature-title">Smart Confirmation</h3>
+                <p>Hold gestures for 3 seconds to confirm detection and automatically build sentences with space recognition</p>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3 class="section-title">How It Works</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p>Click "Start Detection" to access your camera</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p>Position your hand in front of the camera</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p>Hold ASL gestures for 3 seconds to register</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Bar -->
+    <footer class="footer-bar">
+        <div class="footer-content">
+            <p>&copy; 2026 SignLink. Built with TensorFlow.js and MediaPipe.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy</a>
+                <a href="#terms">Terms</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

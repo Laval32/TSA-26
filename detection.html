@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASL Detection - SignLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/handpose@0.0.7/dist/handpose.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fingerpose@0.1.0/dist/fingerpose.min.js"></script>
+</head>
+<body>
+    <!-- Header Bar -->
+    <header class="header-bar">
+        <div class="header-content">
+            <h1 class="logo">SignLink</h1>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="detection.html" class="nav-link active">Detection</a>
+                <a href="training.html" class="nav-link">Train Custom Signs</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Detection Content -->
+    <main class="detection-page">
+        <div class="detection-container">
+            <!-- Left Side: Camera -->
+            <div class="camera-section">
+                <div class="video-container" id="videoContainer">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    
+                    <!-- Video Call Mode Overlay -->
+                    <div class="call-mode-overlay" id="callModeOverlay">
+                        <div class="call-mode-info">
+                            <div class="call-gesture-display" id="callGestureDisplay">Waiting...</div>
+                            <div class="call-progress-container">
+                                <div class="call-progress-bar">
+                                    <div class="call-progress-fill" id="callProgressFill"></div>
+                                </div>
+                                <div class="call-progress-time" id="callProgressTime">0.0s / 3.0s</div>
+                            </div>
+                            <div class="call-output-container">
+                                <div class="call-output-label">Recognized Text:</div>
+                                <div class="call-output-text" id="callOutputText"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="fullscreen-btn" id="fullscreenBtn" title="Enable Video Call Mode">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                        </svg>
+                        <span>Video Call Mode</span>
+                    </button>
+                </div>
+                
+                <div class="camera-info">
+                    <div class="info-item">
+                        <span class="info-label">Status:</span>
+                        <span class="info-value" id="statusText">Initializing...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">FPS:</span>
+                        <span class="info-value" id="fpsText">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Controls and Output -->
+            <div class="controls-section">
+                <div class="detection-panel">
+                    <h3 class="panel-title">Current Gesture</h3>
+                    <div class="gesture-display" id="currentGesture">Waiting...</div>
+                </div>
+
+                <div class="progress-panel">
+                    <h3 class="panel-title">Hold Progress (0-3 seconds)</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-time" id="progressTime">0.0s / 3.0s</div>
+                </div>
+
+                <div class="output-panel">
+                    <h3 class="panel-title">Recognized Text</h3>
+                    <textarea id="outputText" placeholder="Your detected signs will appear here..." readonly></textarea>
+                    <div class="controls">
+                        <button class="btn-clear" id="clearBtn">Clear Text</button>
+                    </div>
+                </div>
+
+                <div class="upload-panel">
+                    <h3 class="panel-title">Upload Custom Gesture</h3>
+                    <p class="upload-description">Upload a training data JSON file to add custom gestures</p>
+                    <input type="file" id="customGestureFile" accept=".json" style="display: none;">
+                    <button class="btn-upload" id="uploadBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Upload Training Data
+                    </button>
+                    <div class="upload-result" id="uploadResult"></div>
+                </div>
+
+                <div class="signs-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Available Signs</h3>
+                        <button class="toggle-btn" id="toggleBtn">Show/Hide</button>
+                    </div>
+                    <div class="signs-list" id="signsList">
+                        <div class="signs-category">
+                            <h4>ASL Letters (A-Z)</h4>
+                            <div class="signs-grid">
+                                <span class="sign-item">A</span>
+                                <span class="sign-item">B</span>
+                                <span class="sign-item">C</span>
+                                <span class="sign-item">D</span>
+                                <span class="sign-item">E</span>
+                                <span class="sign-item">F</span>
+                                <span class="sign-item">G</span>
+                                <span class="sign-item">H</span>
+                                <span class="sign-item">I</span>
+                                <span class="sign-item">J</span>
+                                <span class="sign-item">K</span>
+                                <span class="sign-item">L</span>
+                                <span class="sign-item">M</span>
+                                <span class="sign-item">N</span>
+                                <span class="sign-item">O</span>
+                                <span class="sign-item">P</span>
+                                <span class="sign-item">Q</span>
+                                <span class="sign-item">R</span>
+                                <span class="sign-item">S</span>
+                                <span class="sign-item">T</span>
+                                <span class="sign-item">U</span>
+                                <span class="sign-item">V</span>
+                                <span class="sign-item">W</span>
+                                <span class="sign-item">X</span>
+                                <span class="sign-item">Y</span>
+                                <span class="sign-item">Z</span>
+                            </div>
+                        </div>
+                        <div class="signs-category">
+                            <h4>Common Gestures</h4>
+                            <div class="signs-grid">
+                                <span class="sign-item">HELLO</span>
+                                <span class="sign-item">THANK YOU</span>
+                                <span class="sign-item">PLEASE</span>
+                                <span class="sign-item">YES</span>
+                                <span class="sign-item">NO</span>
+                                <span class="sign-item">SORRY</span>
+                                <span class="sign-item">I LOVE YOU</span>
+                                <span class="sign-item">SPACE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Bar -->
+    <footer class="footer-bar">
+        <div class="footer-content">
+            <p>&copy; 2024 SignLink. Built with TensorFlow.js and MediaPipe.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy</a>
+                <a href="#terms">Terms</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="detection.js"></script>
+</body>
+</html>
